@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Guide untuk Remaja ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { pink: { 50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899',600:'#db2777',700:'#be185d' } } } }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+    * { font-family: 'Poppins', sans-serif; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Card hover */
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(236,72,153,0.18); }
+
+    /* Floating particles */
+    .particle { position: absolute; border-radius: 50%; pointer-events: none; animation: float linear infinite; }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    /* Gradient text */
+    .gradient-text { background: linear-gradient(135deg, #ec4899, #a855f7, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Glassmorphism */
+    .glass { background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
+    .dark .glass { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* Progress bar */
+    .progress-bar { transition: width 0.4s ease; }
+
+    /* Tooltip */
+    .tooltip { position: relative; }
+    .tooltip:hover .tooltip-text { opacity: 1; visibility: visible; transform: translateY(0); }
+    .tooltip-text { opacity: 0; visibility: hidden; transform: translateY(4px); transition: all 0.2s ease; position: absolute; bottom: 110%; left: 50%; translate: -50% 0; white-space: nowrap; background: #1f2937; color: white; font-size: 11px; padding: 4px 10px; border-radius: 8px; z-index: 10; }
+
+    /* Ingredient badge */
+    .badge-safe { background: #dcfce7; color: #16a34a; }
+    .badge-caution { background: #fef9c3; color: #ca8a04; }
+    .badge-avoid { background: #fee2e2; color: #dc2626; }
+    .dark .badge-safe { background: #14532d; color: #86efac; }
+    .dark .badge-caution { background: #713f12; color: #fde047; }
+    .dark .badge-avoid { background: #7f1d1d; color: #fca5a5; }
+
+    /* Routine step */
+    .step-active { border-color: #ec4899; background: #fdf2f8; }
+    .dark .step-active { background: #1f1030; }
+
+    /* Shimmer loading */
+    @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    .shimmer { background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+
+    /* Mobile menu */
+    #mobileMenu { transition: max-height 0.3s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobileMenu.open { max-height: 300px; opacity: 1; }
+
+    /* Typing cursor */
+    .typing::after { content: '|'; animation: blink 0.7s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #fce7f3; }
+    ::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 3px; }
+    .dark ::-webkit-scrollbar-track { background: #1f2937; }
+    .dark ::-webkit-scrollbar-thumb { background: #4b5563; }
+  </style>
+</head>
+<body class="bg-pink-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 transition-colors duration-300 overflow-x-hidden">
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-pink-100/50 dark:border-gray-800/50">
+  <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 text-xl font-extrabold">
+      <span class="text-2xl">💄</span>
+      <span class="gradient-text">BeautyGuide</span>
+    </a>
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-1 text-sm font-medium">
+      <a href="#skincare" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Skincare</a>
+      <a href="#routine" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Routine</a>
+      <a href="#makeup" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Makeup</a>
+      <a href="#ingredients" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Ingredients</a>
+      <a href="#dodont" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Do & Don't</a>
+      <a href="#mitos" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Mitos</a>
+      <a href="#tracker" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Tracker</a>
+      <a href="#produk" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Produk</a>
+      <a href="#quiz" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">Quiz</a>
+      <a href="#faq" class="px-3 py-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-gray-800 hover:text-pink-500 transition-all">FAQ</a>
+      <a href="#form" class="ml-2 px-4 py-1.5 bg-pink-500 hover:bg-pink-600 text-white rounded-full transition-all shadow-sm">Daftar</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="darkToggle" class="p-2 rounded-full bg-pink-100 dark:bg-gray-800 hover:scale-110 transition-all text-base" aria-label="Toggle dark mode">🌙</button>
+      <button id="menuBtn" class="md:hidden p-2 rounded-full bg-pink-100 dark:bg-gray-800 transition-all">☰</button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden px-5 pb-3 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md">
+    <div class="flex flex-col gap-1 text-sm font-medium pt-2">
+      <a href="#skincare" class="px-3 py-2 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-pink-500 transition-all" onclick="closeMobileMenu()">Skincare</a>
+      <a href="#routine" class="px-3 py-2 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-pink-500 transition-all" onclick="closeMobileMenu()">Routine Builder</a>
+      <a href="#makeup" class="px-3 py-2 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-pink-500 transition-all" onclick="closeMobileMenu()">Makeup</a>
+      <a href="#ingredients" class="px-3 py-2 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-pink-500 transition-all" onclick="closeMobileMenu()">Ingredients</a>
+      <a href="#quiz" class="px-3 py-2 rounded-xl hover:bg-pink-50 dark:hover:bg-gray-800 hover:text-pink-500 transition-all" onclick="closeMobileMenu()">Quiz</a>
+      <a href="#form" class="px-3 py-2 rounded-xl bg-pink-500 text-white text-center mt-1" onclick="closeMobileMenu()">Daftar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+  <!-- Animated gradient background -->
+  <div class="absolute inset-0 bg-gradient-to-br from-pink-100 via-purple-50 to-orange-50 dark:from-gray-950 dark:via-purple-950/30 dark:to-gray-950"></div>
+  <!-- Blobs -->
+  <div class="absolute top-20 left-10 w-72 h-72 bg-pink-300/30 dark:bg-pink-900/20 rounded-full blur-3xl animate-pulse"></div>
+  <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-300/20 dark:bg-purple-900/20 rounded-full blur-3xl animate-pulse" style="animation-delay:1s"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-orange-200/20 rounded-full blur-3xl animate-pulse" style="animation-delay:2s"></div>
+  <!-- Particles container -->
+  <div id="particles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-pink-200 dark:border-gray-700 rounded-full px-4 py-1.5 text-sm font-medium text-pink-600 dark:text-pink-400 mb-6 shadow-sm">
+      <span class="w-2 h-2 bg-pink-500 rounded-full animate-pulse"></span>
+      Panduan Beauty #1 untuk Remaja Indonesia
+    </div>
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-5 leading-tight">
+      <span class="gradient-text">Beauty Guide</span><br/>
+      <span class="text-gray-800 dark:text-white text-4xl md:text-5xl">untuk Remaja 🌸</span>
+    </h1>
+    <p class="text-gray-600 dark:text-gray-300 text-lg md:text-xl mb-8 max-w-xl mx-auto leading-relaxed">
+      Skincare & makeup yang <span id="typingText" class="text-pink-500 font-semibold typing"></span>
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#skincare" class="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-8 py-3.5 rounded-full transition-all shadow-lg hover:shadow-pink-300/50 hover:-translate-y-0.5">Mulai Belajar ✨</a>
+      <a href="#quiz" class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm hover:bg-white dark:hover:bg-gray-700 font-semibold px-8 py-3.5 rounded-full transition-all border border-pink-200 dark:border-gray-600 hover:-translate-y-0.5">Cek Jenis Kulit 🔍</a>
+    </div>
+    <!-- Stats -->
+    <div class="mt-14 grid grid-cols-3 gap-4 max-w-sm mx-auto">
+      <div class="glass rounded-2xl p-3 text-center">
+        <div class="text-2xl font-extrabold text-pink-500">5+</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">Jenis Kulit</div>
+      </div>
+      <div class="glass rounded-2xl p-3 text-center">
+        <div class="text-2xl font-extrabold text-pink-500">30+</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">Tips Beauty</div>
+      </div>
+      <div class="glass rounded-2xl p-3 text-center">
+        <div class="text-2xl font-extrabold text-pink-500">100%</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">Gratis</div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-gray-400 text-xs animate-bounce">
+    <span>Scroll</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- ===== SKINCARE SECTION ===== -->
+<section id="skincare" class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-pink-500 bg-pink-100 dark:bg-pink-900/30 px-4 py-1 rounded-full">Step 1</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Skincare Sesuai <span class="gradient-text">Jenis Kulitmu</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Kenali dulu, baru action 🔍</p>
+    </div>
+    <!-- Skin type tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8 reveal">
+      <button onclick="showSkinTab('berminyak')" id="tab-berminyak" class="skin-tab active-tab px-5 py-2 rounded-full text-sm font-semibold transition-all bg-pink-500 text-white shadow">💧 Berminyak</button>
+      <button onclick="showSkinTab('kering')" id="tab-kering" class="skin-tab px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400">🌵 Kering</button>
+      <button onclick="showSkinTab('berjerawat')" id="tab-berjerawat" class="skin-tab px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400">🌿 Berjerawat</button>
+      <button onclick="showSkinTab('normal')" id="tab-normal" class="skin-tab px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400">🌟 Normal</button>
+      <button onclick="showSkinTab('kombinasi')" id="tab-kombinasi" class="skin-tab px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400">🎭 Kombinasi</button>
+    </div>
+    <!-- Skin content panels -->
+    <div id="skin-berminyak" class="skin-panel reveal">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card-hover bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800">
+          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">💧</span><div><h3 class="text-xl font-bold text-pink-500">Kulit Berminyak</h3><p class="text-xs text-gray-400">Oily Skin</p></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">Kulit terasa licin, pori-pori besar, dan mudah berkilap terutama di area T-zone (dahi, hidung, dagu). Produksi sebum berlebih.</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Gel cleanser / foam cleanser</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Toner niacinamide 5-10%</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Moisturizer gel (oil-free)</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Sunscreen matte finish SPF 50</div>
+            <div class="flex items-center gap-2 text-sm bg-red-50 dark:bg-red-900/20 rounded-xl px-3 py-2"><span>❌</span> Hindari produk berbasis minyak berat</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-pink-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-800">
+          <h4 class="font-bold mb-4 text-gray-700 dark:text-gray-200">📋 Rutinitas Harian</h4>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start"><span class="bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Pagi</span><p class="text-sm text-gray-600 dark:text-gray-300">Foam cleanser → Toner → Moisturizer gel → Sunscreen matte</p></div>
+            <div class="flex gap-3 items-start"><span class="bg-purple-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Malam</span><p class="text-sm text-gray-600 dark:text-gray-300">Micellar water → Foam cleanser → Toner → Serum niacinamide → Moisturizer ringan</p></div>
+          </div>
+          <div class="mt-5 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl border border-yellow-200 dark:border-yellow-800">
+            <p class="text-xs text-yellow-700 dark:text-yellow-400">💡 <strong>Pro tip:</strong> Jangan skip moisturizer! Kulit berminyak tetap butuh hidrasi. Kalau skip, kulit malah produksi lebih banyak minyak.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="skin-kering" class="skin-panel hidden reveal">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card-hover bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800">
+          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🌵</span><div><h3 class="text-xl font-bold text-pink-500">Kulit Kering</h3><p class="text-xs text-gray-400">Dry Skin</p></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">Kulit terasa kencang, kusam, dan mudah mengelupas. Pori-pori kecil tapi kulit butuh hidrasi ekstra setiap saat.</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Cream / milk cleanser lembut</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Toner hyaluronic acid</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Moisturizer cream yang rich</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Sunscreen dengan kandungan pelembap</div>
+            <div class="flex items-center gap-2 text-sm bg-red-50 dark:bg-red-900/20 rounded-xl px-3 py-2"><span>❌</span> Hindari toner dengan alkohol tinggi</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-orange-50 to-pink-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-800">
+          <h4 class="font-bold mb-4 text-gray-700 dark:text-gray-200">📋 Rutinitas Harian</h4>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start"><span class="bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Pagi</span><p class="text-sm text-gray-600 dark:text-gray-300">Milk cleanser → Toner HA → Serum ceramide → Moisturizer cream → Sunscreen</p></div>
+            <div class="flex gap-3 items-start"><span class="bg-purple-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Malam</span><p class="text-sm text-gray-600 dark:text-gray-300">Cleansing balm → Milk cleanser → Toner → Serum → Moisturizer rich → Face oil (opsional)</p></div>
+          </div>
+          <div class="mt-5 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
+            <p class="text-xs text-blue-700 dark:text-blue-400">💡 <strong>Pro tip:</strong> Pakai sheet mask 2-3x seminggu untuk boost hidrasi. Pilih yang mengandung hyaluronic acid atau aloe vera.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="skin-berjerawat" class="skin-panel hidden reveal">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card-hover bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800">
+          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🌿</span><div><h3 class="text-xl font-bold text-pink-500">Kulit Berjerawat</h3><p class="text-xs text-gray-400">Acne-Prone Skin</p></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">Mudah breakout, ada komedo, dan kulit sensitif terhadap produk baru. Perlu perawatan ekstra hati-hati.</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Salicylic acid cleanser (BHA)</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Toner BHA / tea tree / centella</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Moisturizer non-comedogenic</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Sunscreen ringan SPF 30+ PA+++</div>
+            <div class="flex items-center gap-2 text-sm bg-red-50 dark:bg-red-900/20 rounded-xl px-3 py-2"><span>❌</span> Jangan pencet jerawat!</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-green-50 to-pink-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-800">
+          <h4 class="font-bold mb-4 text-gray-700 dark:text-gray-200">📋 Rutinitas Harian</h4>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start"><span class="bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Pagi</span><p class="text-sm text-gray-600 dark:text-gray-300">BHA cleanser → Toner centella → Moisturizer ringan → Sunscreen</p></div>
+            <div class="flex gap-3 items-start"><span class="bg-purple-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Malam</span><p class="text-sm text-gray-600 dark:text-gray-300">Micellar water → BHA cleanser → Toner → Spot treatment → Moisturizer</p></div>
+          </div>
+          <div class="mt-5 p-3 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-800">
+            <p class="text-xs text-green-700 dark:text-green-400">💡 <strong>Pro tip:</strong> Ganti sarung bantal 2-3x seminggu. Bakteri di sarung bantal bisa jadi penyebab jerawat yang sering diabaikan!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="skin-normal" class="skin-panel hidden reveal">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card-hover bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800">
+          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🌟</span><div><h3 class="text-xl font-bold text-pink-500">Kulit Normal</h3><p class="text-xs text-gray-400">Normal Skin</p></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">Kulit seimbang, tidak terlalu berminyak atau kering. Pori-pori kecil, jarang berjerawat. Kamu beruntung! 🍀</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Gentle cleanser (foam/gel ringan)</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Toner hydrating ringan</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Moisturizer lotion ringan</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Sunscreen SPF 30+ setiap hari</div>
+            <div class="flex items-center gap-2 text-sm bg-yellow-50 dark:bg-yellow-900/20 rounded-xl px-3 py-2"><span>⚠️</span> Tetap jaga konsistensi rutinitas</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-yellow-50 to-pink-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-800">
+          <h4 class="font-bold mb-4">📋 Rutinitas Harian</h4>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start"><span class="bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Pagi</span><p class="text-sm text-gray-600 dark:text-gray-300">Gentle cleanser → Toner → Moisturizer → Sunscreen</p></div>
+            <div class="flex gap-3 items-start"><span class="bg-purple-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Malam</span><p class="text-sm text-gray-600 dark:text-gray-300">Cleanser → Toner → Serum vitamin C → Moisturizer</p></div>
+          </div>
+          <div class="mt-5 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-200 dark:border-purple-800">
+            <p class="text-xs text-purple-700 dark:text-purple-400">💡 <strong>Pro tip:</strong> Kulit normal bisa mulai eksfoliasi ringan 1x seminggu untuk menjaga kulit tetap glowing!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="skin-kombinasi" class="skin-panel hidden reveal">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card-hover bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800">
+          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🎭</span><div><h3 class="text-xl font-bold text-pink-500">Kulit Kombinasi</h3><p class="text-xs text-gray-400">Combination Skin</p></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">T-zone (dahi, hidung, dagu) berminyak, tapi pipi normal atau kering. Butuh pendekatan yang lebih fleksibel.</p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Gentle foam cleanser</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Toner balancing (niacinamide + HA)</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Moisturizer gel-cream</div>
+            <div class="flex items-center gap-2 text-sm bg-green-50 dark:bg-green-900/20 rounded-xl px-3 py-2"><span>✅</span> Sunscreen hybrid (matte + hydrating)</div>
+            <div class="flex items-center gap-2 text-sm bg-yellow-50 dark:bg-yellow-900/20 rounded-xl px-3 py-2"><span>⚠️</span> Bisa multi-masking untuk area berbeda</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-800">
+          <h4 class="font-bold mb-4">📋 Rutinitas Harian</h4>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start"><span class="bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Pagi</span><p class="text-sm text-gray-600 dark:text-gray-300">Foam cleanser → Toner balancing → Gel-cream moisturizer → Sunscreen</p></div>
+            <div class="flex gap-3 items-start"><span class="bg-purple-500 text-white text-xs px-2 py-0.5 rounded-full font-bold shrink-0 mt-0.5">Malam</span><p class="text-sm text-gray-600 dark:text-gray-300">Double cleanse → Toner → Serum → Moisturizer (lebih banyak di pipi)</p></div>
+          </div>
+          <div class="mt-5 p-3 bg-pink-50 dark:bg-pink-900/20 rounded-xl border border-pink-200 dark:border-pink-800">
+            <p class="text-xs text-pink-700 dark:text-pink-400">💡 <strong>Pro tip:</strong> Multi-masking: pakai clay mask di T-zone dan sheet mask di pipi secara bersamaan!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROUTINE BUILDER ===== -->
+<section id="routine" class="py-20 px-6 bg-white dark:bg-gray-900">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-purple-500 bg-purple-100 dark:bg-purple-900/30 px-4 py-1 rounded-full">Step 2</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Skincare <span class="gradient-text">Routine Builder</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Susun rutinitas skincare kamu sendiri! 🛁</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Step list -->
+      <div class="reveal-left space-y-3" id="routineSteps">
+        <p class="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-4">Klik step untuk lihat detail 👇</p>
+      </div>
+      <!-- Detail panel -->
+      <div class="reveal-right">
+        <div id="routineDetail" class="bg-pink-50 dark:bg-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-700 min-h-64 flex items-center justify-center">
+          <p class="text-gray-400 text-sm text-center">← Pilih step di sebelah kiri untuk lihat detail</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAKEUP SECTION ===== -->
+<section id="makeup" class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-pink-500 bg-pink-100 dark:bg-pink-900/30 px-4 py-1 rounded-full">Step 3</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Basic Makeup <span class="gradient-text">untuk Pemula</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Mulai dari yang simpel, hasilnya tetap kece 💅</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card-hover reveal bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800 text-center group">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">☀️</div>
+        <h4 class="font-bold text-pink-500 mb-2">Sunscreen</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Step wajib pertama! SPF 30–50 PA+++. Lindungi kulit dari UV A & B sebelum apapun.</p>
+        <div class="mt-4 text-xs bg-pink-50 dark:bg-pink-900/20 rounded-xl px-3 py-2 text-pink-600 dark:text-pink-400 font-medium">Wajib setiap hari ☀️</div>
+      </div>
+      <div class="card-hover reveal bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800 text-center group" style="transition-delay:0.1s">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🫧</div>
+        <h4 class="font-bold text-pink-500 mb-2">BB Cream</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Ratakan warna kulit tanpa berat. BB Cream lebih ringan dari foundation, cocok untuk pemula.</p>
+        <div class="mt-4 text-xs bg-blue-50 dark:bg-blue-900/20 rounded-xl px-3 py-2 text-blue-600 dark:text-blue-400 font-medium">Ringan & natural 🌸</div>
+      </div>
+      <div class="card-hover reveal bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800 text-center group" style="transition-delay:0.2s">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">✨</div>
+        <h4 class="font-bold text-pink-500 mb-2">Bedak</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Bedak tabur atau compact untuk set makeup. Tahan lama dan kurangi kilap berlebihan.</p>
+        <div class="mt-4 text-xs bg-yellow-50 dark:bg-yellow-900/20 rounded-xl px-3 py-2 text-yellow-600 dark:text-yellow-400 font-medium">Tahan lama ⏱️</div>
+      </div>
+      <div class="card-hover reveal bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-sm border border-pink-100 dark:border-gray-800 text-center group" style="transition-delay:0.3s">
+        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">💋</div>
+        <h4 class="font-bold text-pink-500 mb-2">Lip Tint</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Warna natural di bibir yang tahan lama. Pilih nude atau MLBB (My Lips But Better) dulu.</p>
+        <div class="mt-4 text-xs bg-red-50 dark:bg-red-900/20 rounded-xl px-3 py-2 text-red-500 dark:text-red-400 font-medium">Tahan makan 🍜</div>
+      </div>
+    </div>
+    <!-- Makeup order visual -->
+    <div class="mt-10 reveal bg-gradient-to-r from-pink-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-800">
+      <h4 class="font-bold text-center mb-5 text-gray-700 dark:text-gray-200">Urutan Pemakaian yang Benar 📝</h4>
+      <div class="flex flex-wrap justify-center items-center gap-2 text-sm">
+        <div class="bg-white dark:bg-gray-700 rounded-xl px-4 py-2 shadow-sm font-medium">1. Skincare</div>
+        <span class="text-pink-400">→</span>
+        <div class="bg-white dark:bg-gray-700 rounded-xl px-4 py-2 shadow-sm font-medium">2. Sunscreen</div>
+        <span class="text-pink-400">→</span>
+        <div class="bg-white dark:bg-gray-700 rounded-xl px-4 py-2 shadow-sm font-medium">3. BB Cream</div>
+        <span class="text-pink-400">→</span>
+        <div class="bg-white dark:bg-gray-700 rounded-xl px-4 py-2 shadow-sm font-medium">4. Bedak</div>
+        <span class="text-pink-400">→</span>
+        <div class="bg-white dark:bg-gray-700 rounded-xl px-4 py-2 shadow-sm font-medium">5. Lip Tint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INGREDIENT CHECKER ===== -->
+<section id="ingredients" class="py-20 px-6 bg-white dark:bg-gray-900">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-green-600 bg-green-100 dark:bg-green-900/30 px-4 py-1 rounded-full">Fitur Baru 🆕</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Ingredient <span class="gradient-text">Checker</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Cek bahan skincare sebelum beli! 🔬</p>
+    </div>
+    <div class="reveal bg-pink-50 dark:bg-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-700">
+      <div class="flex gap-3 mb-6">
+        <input id="ingredientInput" type="text" placeholder="Ketik nama bahan, contoh: niacinamide, alcohol..." class="flex-1 border border-pink-200 dark:border-gray-600 rounded-xl px-4 py-3 text-sm bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-400 transition" />
+        <button onclick="checkIngredient()" class="bg-pink-500 hover:bg-pink-600 text-white px-5 py-3 rounded-xl font-semibold text-sm transition-all hover:scale-105">Cek 🔍</button>
+      </div>
+      <div id="ingredientResult" class="hidden"></div>
+      <!-- Common ingredients quick check -->
+      <div>
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Cek cepat bahan populer:</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="quickCheck('niacinamide')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">niacinamide</button>
+          <button onclick="quickCheck('hyaluronic acid')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">hyaluronic acid</button>
+          <button onclick="quickCheck('retinol')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">retinol</button>
+          <button onclick="quickCheck('alcohol')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">alcohol</button>
+          <button onclick="quickCheck('salicylic acid')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">salicylic acid</button>
+          <button onclick="quickCheck('fragrance')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">fragrance</button>
+          <button onclick="quickCheck('vitamin c')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">vitamin c</button>
+          <button onclick="quickCheck('ceramide')" class="text-xs bg-white dark:bg-gray-700 border border-pink-200 dark:border-gray-600 rounded-full px-3 py-1.5 hover:bg-pink-50 dark:hover:bg-gray-600 transition-all">ceramide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DO & DON'T ===== -->
+<section id="dodont" class="py-20 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-orange-500 bg-orange-100 dark:bg-orange-900/30 px-4 py-1 rounded-full">Penting!</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Do & <span class="gradient-text">Don't</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Biar nggak salah langkah dari awal 🙅‍♀️</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal-left bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-800 rounded-3xl p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">✓</div>
+          <h3 class="text-xl font-bold text-green-600 dark:text-green-400">Do</h3>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Pakai sunscreen setiap hari, bahkan di dalam ruangan</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Pilih produk sesuai jenis kulitmu</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Patch test produk baru di area kecil dulu (belakang telinga)</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Double cleansing kalau pakai sunscreen / makeup</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Minum air putih minimal 8 gelas sehari</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Konsisten dengan rutinitas skincare minimal 4 minggu</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-green-500 mt-0.5 shrink-0">✔️</span><span class="text-gray-700 dark:text-gray-300">Bersihkan kuas makeup minimal seminggu sekali</span></li>
+        </ul>
+      </div>
+      <div class="reveal-right bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-950/30 dark:to-rose-950/30 border border-red-200 dark:border-red-800 rounded-3xl p-6">
+        <div class="flex items-center gap-2 mb-5">
+          <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-sm">✗</div>
+          <h3 class="text-xl font-bold text-red-500 dark:text-red-400">Don't</h3>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Ikut-ikutan skincare viral tanpa riset dulu</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Gonta-ganti produk terlalu sering (tunggu minimal 4 minggu)</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Pencet atau korek jerawat dengan tangan kotor</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Skip moisturizer karena takut kulit makin berminyak</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Pakai produk kadaluarsa atau sudah berubah warna/bau</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Tidur tanpa membersihkan makeup dan sunscreen</span></li>
+          <li class="flex gap-3 items-start text-sm"><span class="text-red-500 mt-0.5 shrink-0">✖️</span><span class="text-gray-700 dark:text-gray-300">Pakai retinol di siang hari tanpa sunscreen</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz" class="py-20 px-6 bg-white dark:bg-gray-900">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <span class="text-sm font-semibold text-purple-500 bg-purple-100 dark:bg-purple-900/30 px-4 py-1 rounded-full">Interaktif</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Quiz: <span class="gradient-text">Jenis Kulitmu?</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Jawab 4 pertanyaan, kita kasih rekomendasi personal 🎯</p>
+    </div>
+    <div class="reveal bg-gradient-to-br from-pink-50 to-purple-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-7 border border-pink-100 dark:border-gray-700 shadow-sm">
+      <!-- Progress bar -->
+      <div id="quizProgress" class="mb-6">
+        <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
+          <span id="progressLabel">Pertanyaan 1 dari 4</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="h-2 bg-pink-100 dark:bg-gray-700 rounded-full overflow-hidden">
+          <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-pink-400 to-purple-400 rounded-full" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="quiz-step">
+        <p id="quiz-question" class="font-bold text-lg mb-5 text-gray-800 dark:text-gray-100"></p>
+        <div id="quiz-options" class="space-y-3"></div>
+      </div>
+      <div id="quiz-result" class="hidden text-center">
+        <div class="text-6xl mb-4" id="quiz-emoji"></div>
+        <h3 class="text-2xl font-extrabold text-pink-500 mb-2" id="quiz-result-title"></h3>
+        <p class="text-sm text-gray-600 dark:text-gray-300 mb-5 leading-relaxed" id="quiz-result-desc"></p>
+        <div id="quiz-result-tips" class="text-left bg-white dark:bg-gray-700 rounded-2xl p-4 mb-5 space-y-2"></div>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <button onclick="resetQuiz()" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105">Ulangi Quiz 🔄</button>
+          <a id="quizSkincareLink" href="#skincare" onclick="linkToSkinType()" class="bg-white dark:bg-gray-600 border border-pink-300 dark:border-gray-500 px-6 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105">Lihat Tips Lengkap →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section id="form" class="py-20 px-6">
+  <div class="max-w-xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <span class="text-sm font-semibold text-pink-500 bg-pink-100 dark:bg-pink-900/30 px-4 py-1 rounded-full">Komunitas</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Gabung <span class="gradient-text">Beauty Community</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Daftar dan dapatkan tips personal sesuai jenis kulitmu 💌</p>
+    </div>
+    <div class="reveal">
+      <form id="beautyForm" class="bg-white dark:bg-gray-900 rounded-3xl shadow-sm p-8 space-y-5 border border-pink-100 dark:border-gray-800">
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="nama">Nama Kamu <span class="text-pink-500">*</span></label>
+          <input id="nama" type="text" placeholder="Contoh: Siti Rahayu" class="w-full border border-pink-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-400 transition placeholder-gray-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="jenis_kulit">Jenis Kulit <span class="text-pink-500">*</span></label>
+          <select id="jenis_kulit" class="w-full border border-pink-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-400 transition">
+            <option value="">-- Pilih jenis kulit --</option>
+            <option value="berminyak">💧 Berminyak</option>
+            <option value="kering">🌵 Kering</option>
+            <option value="berjerawat">🌿 Berjerawat</option>
+            <option value="normal">🌟 Normal</option>
+            <option value="kombinasi">🎭 Kombinasi</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="concern">Masalah Kulit Utama</label>
+          <select id="concern" class="w-full border border-pink-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-400 transition">
+            <option value="">-- Pilih masalah kulit (opsional) --</option>
+            <option value="jerawat">Jerawat</option>
+            <option value="kusam">Kulit Kusam</option>
+            <option value="pori-pori">Pori-pori Besar</option>
+            <option value="flek">Flek Hitam</option>
+            <option value="kering">Kulit Kering & Mengelupas</option>
+          </select>
+        </div>
+        <div id="form-alert" class="hidden text-sm rounded-xl px-4 py-3 font-medium"></div>
+        <!-- Rekomendasi personal -->
+        <div id="personalRec" class="hidden bg-pink-50 dark:bg-pink-900/20 rounded-xl p-4 border border-pink-200 dark:border-pink-800">
+          <p class="text-xs font-bold text-pink-600 dark:text-pink-400 mb-1">✨ Rekomendasi untuk kamu:</p>
+          <p id="personalRecText" class="text-xs text-gray-600 dark:text-gray-300"></p>
+        </div>
+        <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-bold py-3.5 rounded-xl transition-all shadow-md hover:shadow-pink-300/40 hover:-translate-y-0.5">
+          Kirim & Gabung Komunitas 💕
+        </button>
+        <p class="text-xs text-center text-gray-400">Data kamu aman dan tidak akan disalahgunakan 🔒</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MITOS VS FAKTA ===== -->
+<section id="mitos" class="py-20 px-6 bg-white dark:bg-gray-900">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-red-500 bg-red-100 dark:bg-red-900/30 px-4 py-1 rounded-full">Edukasi</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Mitos vs <span class="gradient-text">Fakta</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Jangan sampai kamu percaya hoaks beauty! 🚫</p>
+    </div>
+    <div class="space-y-4" id="mitosContainer"></div>
+  </div>
+</section>
+
+<!-- ===== SKINCARE TRACKER ===== -->
+<section id="tracker" class="py-20 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-blue-500 bg-blue-100 dark:bg-blue-900/30 px-4 py-1 rounded-full">Fitur Baru 🆕</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Skincare <span class="gradient-text">Daily Tracker</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Catat rutinitas harianmu biar konsisten! 📅</p>
+    </div>
+    <div class="reveal bg-white dark:bg-gray-900 rounded-3xl p-6 border border-pink-100 dark:border-gray-800 shadow-sm">
+      <!-- Day selector -->
+      <div class="flex gap-2 mb-6 overflow-x-auto pb-1" id="daySelector"></div>
+      <!-- Checklist -->
+      <div id="trackerChecklist" class="space-y-3 mb-6"></div>
+      <!-- Streak -->
+      <div class="flex items-center justify-between bg-gradient-to-r from-pink-50 to-purple-50 dark:from-gray-800 dark:to-gray-800 rounded-2xl p-4 border border-pink-100 dark:border-gray-700">
+        <div>
+          <p class="text-sm font-bold text-gray-700 dark:text-gray-200">🔥 Streak kamu</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Konsisten = hasil nyata!</p>
+        </div>
+        <div class="text-right">
+          <div class="text-3xl font-extrabold text-pink-500" id="streakCount">0</div>
+          <div class="text-xs text-gray-400">hari berturut-turut</div>
+        </div>
+      </div>
+      <!-- Weekly progress -->
+      <div class="mt-5">
+        <p class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">Progress minggu ini:</p>
+        <div class="flex gap-2" id="weeklyProgress"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BUDGET CALCULATOR ===== -->
+<section id="budget" class="py-20 px-6 bg-white dark:bg-gray-900">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-green-600 bg-green-100 dark:bg-green-900/30 px-4 py-1 rounded-full">Hemat Cerdas 💰</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Skincare <span class="gradient-text">Budget Planner</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Skincare nggak harus mahal, yang penting tepat! 💸</p>
+    </div>
+    <div class="reveal">
+      <!-- Budget tabs -->
+      <div class="flex gap-2 justify-center mb-8 flex-wrap">
+        <button onclick="showBudget('hemat')" id="budget-tab-hemat" class="budget-tab px-5 py-2 rounded-full text-sm font-semibold bg-green-500 text-white shadow transition-all">💚 Hemat (< 200rb)</button>
+        <button onclick="showBudget('sedang')" id="budget-tab-sedang" class="budget-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-pink-400 transition-all">💛 Sedang (200–500rb)</button>
+        <button onclick="showBudget('premium')" id="budget-tab-premium" class="budget-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-pink-400 transition-all">💜 Premium (500rb+)</button>
+      </div>
+      <div id="budgetContent"></div>
+      <!-- Calculator -->
+      <div class="mt-8 bg-gradient-to-br from-green-50 to-pink-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-green-100 dark:border-gray-700">
+        <h4 class="font-bold mb-4 text-gray-700 dark:text-gray-200">🧮 Hitung Budget Skincare Bulananmu</h4>
+        <div class="grid grid-cols-2 gap-3 mb-4" id="budgetInputs"></div>
+        <div class="flex items-center justify-between bg-white dark:bg-gray-700 rounded-2xl p-4 border border-pink-200 dark:border-gray-600">
+          <span class="font-semibold text-gray-700 dark:text-gray-200">Total per bulan:</span>
+          <span class="text-xl font-extrabold text-pink-500" id="budgetTotal">Rp 0</span>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center">*Estimasi berdasarkan pemakaian normal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUK REKOMENDASI ===== -->
+<section id="produk" class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-purple-500 bg-purple-100 dark:bg-purple-900/30 px-4 py-1 rounded-full">Rekomendasi</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Produk <span class="gradient-text">Lokal Terbaik</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Produk lokal berkualitas yang ramah di kantong pelajar 🇮🇩</p>
+    </div>
+    <!-- Category filter -->
+    <div class="flex flex-wrap gap-2 justify-center mb-8 reveal">
+      <button onclick="filterProduk('all')" id="filter-all" class="produk-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-pink-500 text-white shadow transition-all">Semua</button>
+      <button onclick="filterProduk('cleanser')" id="filter-cleanser" class="produk-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400 transition-all">🧴 Cleanser</button>
+      <button onclick="filterProduk('toner')" id="filter-toner" class="produk-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400 transition-all">💧 Toner</button>
+      <button onclick="filterProduk('moisturizer')" id="filter-moisturizer" class="produk-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400 transition-all">🫧 Moisturizer</button>
+      <button onclick="filterProduk('sunscreen')" id="filter-sunscreen" class="produk-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400 transition-all">☀️ Sunscreen</button>
+      <button onclick="filterProduk('serum')" id="filter-serum" class="produk-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 hover:border-pink-400 transition-all">✨ Serum</button>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="produkGrid"></div>
+  </div>
+</section>
+
+<!-- ===== TIPS LIFESTYLE ===== -->
+<section id="lifestyle" class="py-20 px-6 bg-white dark:bg-gray-900">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-semibold text-orange-500 bg-orange-100 dark:bg-orange-900/30 px-4 py-1 rounded-full">Lifestyle</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Beauty dari <span class="gradient-text">Dalam & Luar</span></h2>
+      <p class="text-gray-500 dark:text-gray-400">Skincare aja nggak cukup, gaya hidup juga penting! 🌿</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-hover reveal bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-blue-100 dark:border-gray-700">
+        <div class="text-4xl mb-3">💧</div>
+        <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">Hidrasi Cukup</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Minum 8 gelas air putih sehari. Kulit yang terhidrasi dari dalam akan terlihat lebih plump dan glowing secara alami.</p>
+        <div class="mt-4 flex gap-1">
+          <span class="text-lg">💧</span><span class="text-lg">💧</span><span class="text-lg">💧</span><span class="text-lg">💧</span>
+          <span class="text-lg opacity-30">💧</span><span class="text-lg opacity-30">💧</span><span class="text-lg opacity-30">💧</span><span class="text-lg opacity-30">💧</span>
+        </div>
+      </div>
+      <div class="card-hover reveal bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-purple-100 dark:border-gray-700" style="transition-delay:0.1s">
+        <div class="text-4xl mb-3">😴</div>
+        <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">Tidur Cukup</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Tidur 7-9 jam sehari. Saat tidur, kulit melakukan regenerasi sel. Kurang tidur = kulit kusam, mata panda, dan jerawat!</p>
+        <div class="mt-4 text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-xl px-3 py-2 font-medium">Target: 8 jam/malam 🌙</div>
+      </div>
+      <div class="card-hover reveal bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-green-100 dark:border-gray-700" style="transition-delay:0.2s">
+        <div class="text-4xl mb-3">🥗</div>
+        <h4 class="font-bold text-green-600 dark:text-green-400 mb-2">Makan Bergizi</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Perbanyak sayur, buah, dan protein. Kurangi makanan berminyak, manis, dan olahan. Apa yang kamu makan = kondisi kulitmu.</p>
+        <div class="mt-4 flex gap-1 text-lg">🥦🍎🥕🫐🥑</div>
+      </div>
+      <div class="card-hover reveal bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-orange-100 dark:border-gray-700">
+        <div class="text-4xl mb-3">🏃‍♀️</div>
+        <h4 class="font-bold text-orange-600 dark:text-orange-400 mb-2">Olahraga Rutin</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Olahraga 30 menit/hari meningkatkan sirkulasi darah ke kulit, bikin kulit lebih cerah dan sehat. Jangan lupa cuci muka setelah olahraga!</p>
+        <div class="mt-4 text-xs bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-xl px-3 py-2 font-medium">30 menit/hari sudah cukup 💪</div>
+      </div>
+      <div class="card-hover reveal bg-gradient-to-br from-pink-50 to-rose-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-pink-100 dark:border-gray-700" style="transition-delay:0.1s">
+        <div class="text-4xl mb-3">🧘‍♀️</div>
+        <h4 class="font-bold text-pink-600 dark:text-pink-400 mb-2">Kelola Stres</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Stres tinggi = hormon kortisol naik = jerawat meledak! Coba meditasi, journaling, atau hobi yang kamu suka untuk relaksasi.</p>
+        <div class="mt-4 flex gap-1 text-lg">🧘‍♀️📔🎨🎵🌸</div>
+      </div>
+      <div class="card-hover reveal bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-gray-800 dark:to-gray-800 rounded-3xl p-6 border border-indigo-100 dark:border-gray-700" style="transition-delay:0.2s">
+        <div class="text-4xl mb-3">🚭</div>
+        <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2">Hindari Rokok & Alkohol</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Rokok merusak kolagen kulit dan bikin kulit kusam. Alkohol dehidrasi kulit. Keduanya mempercepat penuaan dini.</p>
+        <div class="mt-4 text-xs bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl px-3 py-2 font-medium">Kulit sehat = hidup sehat 🌿</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-pink dark:bg-gray-900 border-t border-pink-100 dark:border-gray-800 py-12 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="text-3xl mb-3">💄</div>
+    <p class="text-xl font-extrabold gradient-text mb-2">BeautyGuide untuk Remaja</p>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Dibuat dengan 💕 untuk remaja Indonesia yang mau tampil percaya diri</p>
+    <div class="flex justify-center flex-wrap gap-4 text-sm text-gray-400 mb-6">
+      <a href="#skincare" class="hover:text-pink-500 transition-colors">Skincare</a>
+      <a href="#routine" class="hover:text-pink-500 transition-colors">Routine</a>
+      <a href="#makeup" class="hover:text-pink-500 transition-colors">Makeup</a>
+      <a href="#ingredients" class="hover:text-pink-500 transition-colors">Ingredients</a>
+      <a href="#mitos" class="hover:text-pink-500 transition-colors">Mitos vs Fakta</a>
+      <a href="#tracker" class="hover:text-pink-500 transition-colors">Tracker</a>
+      <a href="#budget" class="hover:text-pink-500 transition-colors">Budget</a>
+      <a href="#produk" class="hover:text-pink-500 transition-colors">Produk</a>
+      <a href="#lifestyle" class="hover:text-pink-500 transition-colors">Lifestyle</a>
+      <a href="#quiz" class="hover:text-pink-500 transition-colors">Quiz</a>
+    </div>
+    <p class="text-xs text-gray-400">© 2025 BeautyGuide · Semua konten bersifat edukatif · Konsultasikan masalah kulit serius ke dokter kulit ya! 👩‍⚕️</p>
+  </div>
+</footer>
+
+<!-- Back to top button -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 w-11 h-11 bg-pink-500 hover:bg-pink-600 text-white rounded-full shadow-lg flex items-center justify-center transition-all opacity-0 translate-y-4 z-40 hover:scale-110">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
